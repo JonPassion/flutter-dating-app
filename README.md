@@ -1,45 +1,59 @@
-# Flutter Dating App - Quick Android Setup
+# Flutter Dating App
 
-## 🚀 Fastest Way to Test on Android
+A complete Flutter dating application with Django backend integration, featuring user authentication, swipe-style browsing, matches, and real-time chat.
 
-### Option 1: Web Version (Recommended)
+## 🚀 Features
+- **User Authentication** - Login/Registration with JWT tokens
+- **Profile Management** - Edit profile, upload photos, set preferences
+- **Swipe-style Browsing** - Like/dislike user profiles with animations
+- **Matches System** - View mutual matches and start conversations
+- **Real-time Chat** - Send/receive messages with matches
+- **Material Design** - Modern, responsive UI
+
+## 📱 Quick Start
+
+### Web Version (Fastest)
 ```bash
 cd flutter-dating-app
 flutter run -d web-server --web-port 8080 --release
 ```
-Then access from your phone browser: `http://192.168.1.100:8080`
 
-### Option 2: Build APK (Requires Android Studio)
-1. Install Android Studio
-2. Open Android Studio → Tools → SDK Manager
-3. Install Android SDK Platform-Tools
-4. Set ANDROID_HOME environment variable
-5. Run: `flutter build apk --debug`
+### APK Build (GitHub Actions)
+1. Push to GitHub repository
+2. Automatic build via GitHub Actions
+3. Download APK from Actions tab
 
-### Option 3: Use Online Flutter Builder
-- Upload code to GitHub
-- Use Codemagic or Appflow to build APK
-- No local setup required
+## 🔧 Project Structure
+```
+flutter-dating-app/
+├── lib/
+│   ├── main.dart              # App entry point
+│   ├── screens/               # All app screens
+│   ├── services/             # Django API integration
+│   ├── models/               # Data models
+│   └── widgets/              # Reusable components
+├── .github/workflows/         # Automated builds
+├── pubspec.yaml              # Dependencies
+└── README.md                 # This file
+```
 
-## 📱 Current Status
-- ✅ Flutter installed (v3.24.5)
-- ✅ Complete dating app created
-- ✅ Django API integration ready
+## � API Integration
+- **Backend**: Django REST API
+- **Authentication**: JWT tokens
+- **Secure Storage**: Flutter secure storage
+- **Network**: HTTP client with interceptors
+
+## 📂 Screens
+- **AuthScreen** - Login and registration
+- **HomeScreen** - Dashboard with stats
+- **BrowseScreen** - Swipe-style user discovery
+- **MatchesScreen** - View mutual matches
+- **ChatScreen** - Real-time messaging
+- **ProfileScreen** - View/edit user profile
+
+## 🎯 Status
+- ✅ Complete Flutter app
+- ✅ Django API integration
 - ✅ All screens implemented
-- ⚠️ Android SDK needed for APK build
-
-## 🎯 Recommendation
-**Use Web Version for testing** - it's fastest and works immediately on any Android phone with browser.
-
-## 📂 Files Created
-- `lib/screens/` - All app screens
-- `lib/services/` - API integration
-- `pubspec.yaml` - Dependencies
-- Complete Material Design UI
-
-## 🔄 Next Steps
-1. Try web version first: `flutter run -d web-server`
-2. If you need standalone app, install Android Studio
-3. Test all features: Auth, Browse, Matches, Chat, Profile
-
-Your Flutter dating app is complete and ready for deployment!
+- ✅ Material Design UI
+- ✅ GitHub Actions for APK builds
