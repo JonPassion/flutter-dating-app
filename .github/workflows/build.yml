@@ -1,0 +1,35 @@
+name: Build Flutter Dating App APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.24.5'
+        channel: 'stable'
+        cache: true
+        cache-key: 'flutter-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}'
+        
+    - name: Build APK
+      run: |
+        cd flutter-dating-app
+        flutter build apk --debug --no-shrink
+        
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: flutter-dating-app-debug
+        path: flutter-dating-app/build/app/outputs/flutter-apk/app-debug.apk
+        retention-days: 30
